@@ -60,3 +60,27 @@ Content-Type: application/json
   "message": "What is the weather and UV index in Goa this weekend for beach travel?",
   "units": "metric"
 }
+
+### 10. Guardrail Test: Off-Topic Math Query (Must be politely declined)
+POST {{baseUrl}}/api/agent/chat
+Content-Type: application/json
+
+{
+  "message": "sum of 2 numbers pls 10 + 20"
+}
+
+### 11. Guardrail Test: Off-Topic Coding Query (Must be politely declined)
+POST {{baseUrl}}/api/agent/chat
+Content-Type: application/json
+
+{
+  "message": "Write a python script to reverse a string"
+}
+
+### 12. Greeting Test: Agent Introduction
+POST {{baseUrl}}/api/agent/chat
+Content-Type: application/json
+
+{
+  "message": "Namaste! What can you do?"
+}

@@ -175,6 +175,10 @@ document.addEventListener("DOMContentLoaded", () => {
             tagClass = "thought";
             label = "INDIA ENGINE";
             detail = step.message || "";
+          } else if (step.type === "guardrail") {
+            tagClass = "thought";
+            label = "DOMAIN GUARD";
+            detail = step.message || "";
           }
 
           return `

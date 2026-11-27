@@ -1,6 +1,6 @@
 export interface AgentTraceStep {
   step: number;
-  type: "thought" | "tool_call" | "tool_result" | "final_answer" | "fallback";
+  type: "thought" | "tool_call" | "tool_result" | "final_answer" | "fallback" | "guardrail";
   name?: string;
   input?: Record<string, any>;
   output?: any;
@@ -21,5 +21,5 @@ export interface AgentExecutionResult {
   widgetData: WeatherWidgetData;
   durationMs: number;
   model: string;
-  provider: "ollama" | "local_heuristic";
+  provider: "ollama" | "local_heuristic" | "guardrail" | "greeting";
 }

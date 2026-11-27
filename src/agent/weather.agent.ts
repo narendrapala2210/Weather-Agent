@@ -3,7 +3,7 @@ import config from "../config/app.config.js";
 import { AERO_SYSTEM_PROMPT } from "../config/prompt.config.js";
 import { getOllamaToolsSchema, getToolsDescriptionForPrompt, executeTool, allTools } from "../tools/index.js";
 import { AgentExecutionResult, AgentTraceStep, WeatherWidgetData } from "./agent.types.js";
-import { OpenMeteoService } from "../services/open-meteo.service.js";
+import { OpenMeteoService, INDIAN_CITIES_DIRECTORY } from "../services/open-meteo.service.js";
 
 export interface AgentOptions {
   message: string;
@@ -27,6 +27,47 @@ export class WeatherAgent {
       forecasts: [],
       airQuality: [],
     };
+
+    // 0. Domain Boundary Scope Check & Greeting Resolution
+    const domainCheck = this.checkDomainScope(options.message);
+
+    if (!domainCheck.isAllowed) {
+      trace.push({
+        step: 1,
+        type: "guardrail",
+        message: `Domain Guardrail: Query "${options.message}" is outside meteorological scope. Declined non-weather request.`,
+        timestamp: new Date().toISOString(),
+      });
+
+      return {
+        message: domainCheck.refusalMessage!,
+        trace,
+        toolsUsed: [],
+        widgetData,
+        durationMs: Date.now() - startTime,
+        model: selectedModel,
+        provider: "guardrail",
+      };
+    }
+
+    if (domainCheck.isGreeting) {
+      trace.push({
+        step: 1,
+        type: "thought",
+        message: "User initiated a greeting. Providing India Weather Agent introduction and capabilities.",
+        timestamp: new Date().toISOString(),
+      });
+
+      return {
+        message: `### Namaste! I am India Weather Agent 🇮🇳🌤️\n\nI am your autonomous meteorological AI assistant, specialized in:\n* **Real-time Weather & Temperatures** across all Indian cities, districts, and global locations.\n* **5-Day & 7-Day Monsoon Outlooks** with rain probabilities.\n* **CPCB National Air Quality Index (NAQI)** with PM2.5, PM10, and health advisories.\n* **Actionable Recommendations** for travel, clothing, and outdoor activities.\n\n👉 *Try asking:* **"What is the weather in New Delhi right now?"** or **"Check the AQI in Delhi NCR"**!`,
+        trace,
+        toolsUsed: [],
+        widgetData,
+        durationMs: Date.now() - startTime,
+        model: selectedModel,
+        provider: "greeting",
+      };
+    }
 
     trace.push({
       step: 1,
@@ -407,5 +448,86 @@ export class WeatherAgent {
     }
 
     return null;
+  }
+
+  /**
+   * Evaluates if a query belongs strictly to the meteorological/weather domain
+   * Intercepts off-topic queries (math, coding, general trivia, politics, recipes, etc.)
+   */
+  public static checkDomainScope(userMessage: string): { isAllowed: boolean; isGreeting?: boolean; refusalMessage?: string } {
+    const text = userMessage.trim();
+    const lower = text.toLowerCase();
+
+    // 1. Detect greetings and identity queries
+    const greetingPatterns = [
+      /^(hi|hello|hey|namaste|vanakkam|namaskara|greetings|good morning|good evening|good afternoon)\b/i,
+      /^(who are you|what are you|what can you do|help|capabilities|how does this work)\b/i,
+    ];
+    if (greetingPatterns.some((pattern) => pattern.test(lower)) && text.length < 50) {
+      return { isAllowed: true, isGreeting: true };
+    }
+
+    // 2. Clear meteorological & atmospheric keywords
+    const weatherKeywords = [
+      "weather", "forecast", "temp", "temperature", "climate", "rain", "raining", "rainfall",
+      "monsoon", "cloud", "cloudy", "overcast", "sun", "sunny", "wind", "windy", "humidity",
+      "humid", "pressure", "storm", "cyclone", "thunderstorm", "lightning", "snow", "snowfall",
+      "hail", "fog", "foggy", "smog", "drizzle", "shower", "showers", "aqi", "air quality",
+      "pm2.5", "pm10", "pollution", "ozone", "cpcb", "uv", "uv index", "sunrise", "sunset",
+      "heat", "heatwave", "loo", "cold wave", "chilly", "celsius", "fahrenheit", "umbrella",
+      "jacket", "wear", "warm", "degrees", "precipitation", "barometer", "meteorolog", "downpour",
+      "dew", "freeze", "visibility", "severe weather"
+    ];
+
+    const hasWeatherKeyword = weatherKeywords.some((kw) => lower.includes(kw));
+
+    // 3. Explicit off-topic categories (math, calculations, coding, trivia, entertainment)
+    const mathPatterns = [
+      /\b(sum of|add|plus|\+|\-|multiply|\*|divide|\/|calculate|equation|algebra|integral|derivative|matrix|square root)\b/i,
+      /\b\d+\s*[\+\-\*\/\^%]\s*\d+\b/,
+      /\b(solve|math|calculation)\b/i,
+    ];
+
+    const codingPatterns = [
+      /\b(write (a )?(code|script|program|function|class)|python|javascript|typescript|c\+\+|java|html|css|sql|react|node|debug|compile)\b/i,
+    ];
+
+    const triviaPatterns = [
+      /\b(who is (the )?(president|prime minister|ceo|actor|actress|founder|king|queen))\b/i,
+      /\b(tell me a (joke|riddle|story|poem)|write a (poem|story|essay|song))\b/i,
+      /\b(capital of|currency of|population of)\b/i,
+      /\b(recommend a (movie|book|game|song)|recipe for|how to cook)\b/i,
+    ];
+
+    const isMath = mathPatterns.some((p) => p.test(lower));
+    const isCoding = codingPatterns.some((p) => p.test(lower));
+    const isTrivia = triviaPatterns.some((p) => p.test(lower));
+
+    // If query contains explicit off-topic patterns without any weather context, block immediately
+    if ((isMath || isCoding || isTrivia) && !hasWeatherKeyword) {
+      return {
+        isAllowed: false,
+        refusalMessage: `I am **India Weather Agent 🇮🇳**, specialized exclusively in weather intelligence, climate forecasts, and CPCB Air Quality Index (NAQI).\n\nI cannot assist with math, calculations, coding, or unrelated general queries.\n\n💡 **Please ask me about:**\n* Real-time temperature & conditions in Indian cities (Delhi, Mumbai, Bengaluru, etc.)\n* 5-day or 7-day monsoon & rain outlooks\n* CPCB Air Quality Index (AQI), PM2.5, and health recommendations\n* Travel, clothing, and outdoor activity weather advice`,
+      };
+    }
+
+    // 4. Check if query mentions known Indian cities/districts
+    const mentionsIndianCity = Object.keys(INDIAN_CITIES_DIRECTORY).some((city) => {
+      const regex = new RegExp(`\\b${city}\\b`, "i");
+      return regex.test(lower);
+    });
+
+    // 5. Check if query matches location inquiry patterns ("in Mumbai", "how is Goa", "trip to Shimla")
+    const isLocationQuery = /(?:in|at|for|around|to)\s+[A-Za-z\s]+/i.test(lower);
+
+    // If neither weather keywords nor known locations nor location inquiry are present
+    if (!hasWeatherKeyword && !mentionsIndianCity && !isLocationQuery) {
+      return {
+        isAllowed: false,
+        refusalMessage: `I am **India Weather Agent 🇮🇳**, specialized exclusively in weather intelligence, climate forecasts, and CPCB Air Quality Index (NAQI).\n\nI cannot assist with unrelated general topics.\n\n💡 **Please ask me about:**\n* Live weather in Delhi, Mumbai, Bengaluru, Hyderabad, or any Indian city\n* Multi-day rain & monsoon forecasts\n* CPCB Air Quality Index (AQI) & PM2.5 health advisories\n* Weather-appropriate clothing and outdoor recommendations`,
+      };
+    }
+
+    return { isAllowed: true };
   }
 }
