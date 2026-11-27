@@ -25,9 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         ollamaStatus.innerHTML = `
           <span class="status-dot warning"></span>
-          <span class="badge-text">Fallback Agent Active</span>
+          <span class="badge-text">India Fallback Engine Active</span>
         `;
-        if (metaModel) metaModel.textContent = `Heuristic + Open-Meteo`;
+        if (metaModel) metaModel.textContent = `India Weather Engine (IST)`;
       }
     } catch (err) {
       ollamaStatus.innerHTML = `
@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="msg-avatar">🤖</div>
       <div class="msg-body">
         <span style="color: var(--accent-cyan); display: inline-flex; align-items: center; gap: 8px;">
-          <span class="status-dot live"></span> Weather Agent reasoning & inspecting weather tools...
+          <span class="status-dot live"></span> India Weather Agent analyzing telemetry & CPCB NAQI...
         </span>
       </div>
     `;
@@ -170,7 +170,11 @@ document.addEventListener("DOMContentLoaded", () => {
           } else if (step.type === "tool_result") {
             tagClass = "result";
             label = "OBSERVATION";
-            detail = `Retrieved data from Open-Meteo for ${step.name}`;
+            detail = `Retrieved data for ${step.name}`;
+          } else if (step.type === "fallback") {
+            tagClass = "thought";
+            label = "INDIA ENGINE";
+            detail = step.message || "";
           }
 
           return `
@@ -196,6 +200,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let widgetHtml = "";
+
+    // 1. Current Weather Widget
     if (data.widgetData?.currentWeather && data.widgetData.currentWeather.length > 0) {
       const rep = data.widgetData.currentWeather[0];
       widgetHtml += `
@@ -220,6 +226,38 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="metric-box">
               <div class="metric-label">Humidity</div>
               <div class="metric-val">${rep.current.relativeHumidity}%</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. Air Quality Widget (CPCB NAQI)
+    if (data.widgetData?.airQuality && data.widgetData.airQuality.length > 0) {
+      const aqiRep = data.widgetData.airQuality[0];
+      const cur = aqiRep.current;
+      widgetHtml += `
+        <div class="weather-card" style="border-left: 4px solid var(--accent-cyan); margin-top: 10px;">
+          <div class="weather-header">
+            <span class="weather-city">💨 Air Quality: ${escapeHtml(aqiRep.location)}</span>
+            <span class="weather-condition" style="color: var(--accent-cyan);">CPCB NAQI: ${cur.cpcbAqi}</span>
+          </div>
+          <div class="weather-metrics">
+            <div class="metric-box">
+              <div class="metric-label">CPCB NAQI</div>
+              <div class="metric-val">${cur.cpcbAqi}</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">PM2.5</div>
+              <div class="metric-val">${cur.pm2_5} µg/m³</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">PM10</div>
+              <div class="metric-val">${cur.pm10} µg/m³</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Category</div>
+              <div class="metric-val" style="font-size: 0.95rem;">${escapeHtml(cur.cpcbCategory || cur.aqiCategory)}</div>
             </div>
           </div>
         </div>

@@ -3,13 +3,13 @@ import { OpenMeteoService } from "../services/open-meteo.service.js";
 
 export const geocodeTool: AgentTool = {
   name: "search_location",
-  description: "Find latitude, longitude, country, and timezone for any city, region, or landmark.",
+  description: "Find latitude, longitude, state, and timezone for any Indian city, district, or global location with India-first prioritization.",
   parameters: {
     type: "object",
     properties: {
       query: {
         type: "string",
-        description: "The city or location name to search for (e.g. 'Tokyo', 'London', 'New York', 'Paris, France')",
+        description: "The city or location name to search for (e.g. 'New Delhi', 'Bengaluru', 'Mumbai', 'Hyderabad', 'Kolkata', 'Chennai', 'Goa', 'Shimla')",
       },
       count: {
         type: "number",

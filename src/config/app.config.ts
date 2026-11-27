@@ -10,6 +10,8 @@ export interface AppConfig {
     defaultModel: string;
   };
   weather: {
+    region: string;
+    timezone: string;
     defaultUnits: "metric" | "imperial";
     maxAgentIterations: number;
   };
@@ -23,6 +25,8 @@ const config: AppConfig = Object.freeze({
     defaultModel: (process.env.OLLAMA_MODEL || "qwen2.5:1.5b").trim(),
   },
   weather: {
+    region: process.env.WEATHER_REGION || "IN",
+    timezone: process.env.WEATHER_TIMEZONE || "Asia/Kolkata",
     defaultUnits: (process.env.WEATHER_DEFAULT_UNITS === "imperial" ? "imperial" : "metric") as "metric" | "imperial",
     maxAgentIterations: parseInt(process.env.AGENT_MAX_ITERATIONS || "5", 10),
   },
@@ -35,6 +39,7 @@ export const validateConfig = (): void => {
 
   console.info(`[Config] Running in '${config.env}' mode.`);
   console.info(`[Config] Target Ollama endpoint: ${config.ollama.host} (Default Model: ${config.ollama.defaultModel})`);
+  console.info(`[Config] Weather Engine Region: ${config.weather.region} (Timezone: ${config.weather.timezone})`);
   console.info(`[Config] Default Weather Units: ${config.weather.defaultUnits}`);
 };
 

@@ -263,12 +263,12 @@ export class WeatherAgent {
 
     // 1. Detect location in user prompt
     const locationMatch = this.extractLocationFromText(userMessage);
-    const location = locationMatch || "London";
+    const location = locationMatch || "New Delhi";
 
     trace.push({
       step: trace.length + 1,
       type: "fallback",
-      message: `Direct Intent Resolution: Location detected as '${location}'`,
+      message: `Direct Intent Resolution: Location resolved as '${location}' (India Weather Engine)`,
       timestamp: new Date().toISOString(),
     });
 
@@ -365,15 +365,16 @@ export class WeatherAgent {
 
       if (aqiResult.data?.report) {
         const aqi = aqiResult.data.report.current;
-        summaryText += `#### 💨 Air Quality Index (AQI)\n`;
-        summaryText += `* **US AQI:** ${aqi.usAqi} (${aqi.aqiCategory})\n`;
+        summaryText += `#### 💨 Air Quality Index (CPCB NAQI)\n`;
+        summaryText += `* **Indian CPCB NAQI:** **${aqi.cpcbAqi}** (${aqi.cpcbCategory})\n`;
         summaryText += `* **PM2.5:** ${aqi.pm2_5} µg/m³ | **PM10:** ${aqi.pm10} µg/m³\n`;
-        summaryText += `* **Recommendation:** ${aqi.healthRecommendation}\n\n`;
+        summaryText += `* **Global US AQI:** ${aqi.usAqi}\n`;
+        summaryText += `* **Health Advisory:** ${aqi.healthRecommendation}\n\n`;
       }
     }
 
     // Add smart clothing / outdoor advice
-    summaryText += `> 💡 **Weather Advice:** Keep an eye on local conditions before heading outdoors. Real-time data retrieved directly from Open-Meteo.`;
+    summaryText += `> 💡 **Indian Meteorological Advisory:** Live observations synchronized with IST (Asia/Kolkata). Always check local IMD updates during active monsoon and severe convective events.`;
 
     return summaryText;
   }

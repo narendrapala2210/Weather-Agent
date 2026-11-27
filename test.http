@@ -8,42 +8,55 @@ Accept: application/json
 GET {{baseUrl}}/api/agent/tools
 Accept: application/json
 
-### 3. Direct Weather Lookup (Convenience)
-GET {{baseUrl}}/api/agent/weather?location=Tokyo&units=metric
+### 3. Direct Weather Lookup (New Delhi)
+GET {{baseUrl}}/api/agent/weather?location=New%20Delhi&units=metric
 Accept: application/json
 
-### 4. Agentic Chat Query: Current Weather
+### 4. Direct Weather Lookup (Bengaluru)
+GET {{baseUrl}}/api/agent/weather?location=Bengaluru&units=metric
+Accept: application/json
+
+### 5. Agentic Chat Query: Current Weather in New Delhi
 POST {{baseUrl}}/api/agent/chat
 Content-Type: application/json
 
 {
-  "message": "What is the current weather in Tokyo?",
+  "message": "What is the current weather in New Delhi right now?",
   "units": "metric"
 }
 
-### 5. Agentic Chat Query: Multi-Day Forecast
+### 6. Agentic Chat Query: Mumbai 5-Day Monsoon / Rain Forecast
 POST {{baseUrl}}/api/agent/chat
 Content-Type: application/json
 
 {
-  "message": "Give me a 5-day weather forecast for London with precipitation probabilities.",
+  "message": "Give me a 5-day weather and rain forecast for Mumbai with precipitation probability.",
   "units": "metric"
 }
 
-### 6. Agentic Chat Query: Air Quality Index (AQI)
+### 7. Agentic Chat Query: CPCB Air Quality Index (Delhi NCR)
 POST {{baseUrl}}/api/agent/chat
 Content-Type: application/json
 
 {
-  "message": "Check the air quality in Delhi and tell me health advice.",
+  "message": "Check the CPCB air quality index, PM2.5, and health advice for Delhi NCR.",
   "units": "metric"
 }
 
-### 7. Agentic Chat Query: Location Comparison
+### 8. Agentic Chat Query: Indian Metro Comparison (Bengaluru vs Hyderabad)
 POST {{baseUrl}}/api/agent/chat
 Content-Type: application/json
 
 {
-  "message": "Compare the weather between Paris and Rome today.",
+  "message": "Compare the weather and temperature between Bengaluru and Hyderabad today.",
+  "units": "metric"
+}
+
+### 9. Agentic Chat Query: Outdoor Travel / Beach Weather in Goa
+POST {{baseUrl}}/api/agent/chat
+Content-Type: application/json
+
+{
+  "message": "What is the weather and UV index in Goa this weekend for beach travel?",
   "units": "metric"
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weather Agent — Agentic AI</title>
+  <title>India Weather Agent 🇮🇳🌤️ — Autonomous Meteorological AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -14,10 +14,10 @@
     <!-- Header -->
     <header class="app-header">
       <div class="brand-group">
-        <div class="brand-icon">🌤️</div>
+        <div class="brand-icon">🇮🇳</div>
         <div>
-          <h1 class="brand-title">Weather Agent</h1>
-          <p class="brand-subtitle">Autonomous Meteorological AI • Ollama & Open-Meteo</p>
+          <h1 class="brand-title">India Weather Agent</h1>
+          <p class="brand-subtitle">Autonomous Meteorological AI • India Weather Engine & CPCB NAQI</p>
         </div>
       </div>
 
@@ -28,7 +28,7 @@
         </div>
         <div class="status-badge">
           <span class="status-dot live"></span>
-          <span class="badge-text">Open-Meteo (Active)</span>
+          <span class="badge-text">India Engine (IST / CPCB)</span>
         </div>
         <div class="unit-toggle">
           <button class="unit-btn active" id="btn-metric" data-unit="metric">°C</button>
@@ -46,16 +46,17 @@
           <div class="message agent-message welcome-card">
             <div class="msg-avatar">🤖</div>
             <div class="msg-body">
-              <h3>Hello! I am Weather Agent.</h3>
-              <p>I am an autonomous agentic meteorological assistant. I reason about your weather questions, invoke real-time weather and forecast tools from Open-Meteo, and synthesize comprehensive insights.</p>
+              <h3>Namaste! I am India Weather Agent 🇮🇳</h3>
+              <p>I am an autonomous agentic meteorological assistant specialized in Indian weather patterns, regional climate dynamics, monsoon forecasts, and Central Pollution Control Board (CPCB) National Air Quality Index (NAQI) telemetry.</p>
               
-              <div class="prompt-chips-label">Try asking me anything:</div>
+              <div class="prompt-chips-label">Try asking me anything across India:</div>
               <div class="prompt-chips">
-                <button class="chip" data-prompt="What is the current weather in Tokyo?">🌤️ Tokyo Current Weather</button>
-                <button class="chip" data-prompt="Give me a 5-day forecast for London with rain chances">📅 5-Day London Forecast</button>
-                <button class="chip" data-prompt="Check the air quality index and PM2.5 in Delhi">💨 Delhi Air Quality (AQI)</button>
-                <button class="chip" data-prompt="What should I wear in New York today?">🧥 What to wear in New York</button>
-                <button class="chip" data-prompt="Compare the weekend weather between Paris and Rome">⚖️ Compare Paris & Rome</button>
+                <button class="chip" data-prompt="What is the current weather in New Delhi right now?">🌤️ New Delhi Live Weather</button>
+                <button class="chip" data-prompt="Check the air quality index, PM2.5, and health advice for Delhi NCR">💨 Delhi NCR CPCB AQI</button>
+                <button class="chip" data-prompt="Give me a 5-day weather and rain forecast for Mumbai">🌧️ Mumbai 5-Day Rain Outlook</button>
+                <button class="chip" data-prompt="Compare the temperature and weather between Bengaluru and Hyderabad today">⚖️ Bengaluru vs Hyderabad</button>
+                <button class="chip" data-prompt="How is the weekend weather and UV index in Goa for outdoor travel?">🏖️ Goa Weekend Beach Weather</button>
+                <button class="chip" data-prompt="Check the current weather in Chennai, Kolkata, and Jaipur">🏙️ Multi-City Indian Metro Scan</button>
               </div>
             </div>
           </div>
@@ -67,7 +68,7 @@
             <textarea
               id="user-input"
               rows="1"
-              placeholder="Ask about weather, 7-day forecast, air quality, travel recommendations..."
+              placeholder="Ask about weather in Delhi, Mumbai, Bengaluru, monsoons, CPCB AQI, travel advice..."
               required
             ></textarea>
             <button type="submit" id="send-btn" class="send-btn" title="Send message">
@@ -87,40 +88,45 @@
           <ul class="tool-list">
             <li class="tool-item">
               <span class="tool-badge">search_location</span>
-              <span class="tool-desc">Geocodes city to lat/lon coordinates</span>
+              <span class="tool-desc">Indian cities, states, districts & coordinates</span>
             </li>
             <li class="tool-item">
               <span class="tool-badge">get_current_weather</span>
-              <span class="tool-desc">Real-time temp, wind, humidity & conditions</span>
+              <span class="tool-desc">Real-time temp (°C), humidity, wind & conditions</span>
             </li>
             <li class="tool-item">
               <span class="tool-badge">get_weather_forecast</span>
-              <span class="tool-desc">1-14 days max/min temps, rain probability</span>
+              <span class="tool-desc">1-14 days multi-day outlook & precipitation chance</span>
             </li>
             <li class="tool-item">
               <span class="tool-badge">get_air_quality</span>
-              <span class="tool-desc">AQI, PM2.5, PM10, UV index & health advice</span>
+              <span class="tool-desc">CPCB Indian NAQI, PM2.5, PM10 & health advice</span>
             </li>
           </ul>
         </div>
 
         <div class="sidebar-card">
-          <h3 class="card-title">⚡ Agent Architecture</h3>
-          <p class="arch-desc">
-            Dual execution pipeline: Native Ollama Function Calling with ReAct fallback, backed by keyless Open-Meteo REST APIs.
-          </p>
-          <div class="meta-row">
-            <span class="meta-label">Stack:</span>
-            <span class="meta-value">Node + Express + TS</span>
+          <h3 class="card-title">⚡ Indian Weather Engine</h3>
+          <div class="meta-item">
+            <span class="meta-label">Primary Region</span>
+            <span class="meta-value">India (IN) • IST (UTC+5:30)</span>
           </div>
-          <div class="meta-row">
-            <span class="meta-label">API:</span>
-            <span class="meta-value">Open-Meteo (Free)</span>
+          <div class="meta-item">
+            <span class="meta-label">AQI Standard</span>
+            <span class="meta-value">CPCB National AQI</span>
           </div>
-          <div class="meta-row">
-            <span class="meta-label">LLM:</span>
-            <span class="meta-value" id="meta-model">Ollama (qwen2.5:1.5b)</span>
+          <div class="meta-item">
+            <span class="meta-label">LLM Reasoning</span>
+            <span class="meta-value" id="meta-model">Ollama (Native / Fallback)</span>
           </div>
+          <div class="meta-item">
+            <span class="meta-label">API Key Status</span>
+            <span class="meta-value" style="color: var(--accent-green)">Zero-Key Active</span>
+          </div>
+        </div>
+
+        <div class="sidebar-card" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+          <p>💡 <strong>India-First Geocoding:</strong> Automatically prioritizes Indian cities and state capitals (Delhi, Mumbai, Bengaluru, Hyderabad, Chennai, Kolkata, Jaipur, Lucknow, Kochi, etc.) before international locations.</p>
         </div>
       </aside>
     </div>

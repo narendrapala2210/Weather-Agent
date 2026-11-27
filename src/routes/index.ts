@@ -1,6 +1,7 @@
 import { Router, Request, Response } from "express";
 import agentRoutes from "./agent.routes.js";
 import { OllamaService } from "../services/ollama.service.js";
+import config from "../config/app.config.js";
 
 const rootRouter = Router();
 
@@ -10,13 +11,16 @@ rootRouter.get("/health", async (_req: Request, res: Response) => {
 
   res.status(200).json({
     status: "ok",
-    service: "Weather Agent API",
+    service: "India Weather Agent API",
+    region: config.weather.region,
+    timezone: config.weather.timezone,
     uptime: process.uptime(),
     timestamp: new Date().toISOString(),
     ollama: ollamaHealth,
     weatherApi: {
-      provider: "Open-Meteo",
-      status: "connected (keyless/open-source)",
+      provider: "India Weather Engine (Open-Meteo & CPCB NAQI)",
+      standard: "CPCB National Air Quality Index & WMO",
+      status: "connected (active/zero-key)",
     },
   });
 });

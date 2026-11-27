@@ -9,7 +9,7 @@ export const currentWeatherTool: AgentTool = {
     properties: {
       location: {
         type: "string",
-        description: "City name or location (e.g. 'San Francisco', 'Berlin', 'Mumbai')",
+        description: "City name or location (e.g. 'New Delhi', 'Mumbai', 'Bengaluru', 'Hyderabad', 'Chennai', 'Kolkata', 'Pune', 'Jaipur')",
       },
       latitude: {
         type: "number",
