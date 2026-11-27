@@ -1,0 +1,49 @@
+@baseUrl = http://localhost:5000
+
+### 1. System Health Check
+GET {{baseUrl}}/api/health
+Accept: application/json
+
+### 2. Available Agent Tools
+GET {{baseUrl}}/api/agent/tools
+Accept: application/json
+
+### 3. Direct Weather Lookup (Convenience)
+GET {{baseUrl}}/api/agent/weather?location=Tokyo&units=metric
+Accept: application/json
+
+### 4. Agentic Chat Query: Current Weather
+POST {{baseUrl}}/api/agent/chat
+Content-Type: application/json
+
+{
+  "message": "What is the current weather in Tokyo?",
+  "units": "metric"
+}
+
+### 5. Agentic Chat Query: Multi-Day Forecast
+POST {{baseUrl}}/api/agent/chat
+Content-Type: application/json
+
+{
+  "message": "Give me a 5-day weather forecast for London with precipitation probabilities.",
+  "units": "metric"
+}
+
+### 6. Agentic Chat Query: Air Quality Index (AQI)
+POST {{baseUrl}}/api/agent/chat
+Content-Type: application/json
+
+{
+  "message": "Check the air quality in Delhi and tell me health advice.",
+  "units": "metric"
+}
+
+### 7. Agentic Chat Query: Location Comparison
+POST {{baseUrl}}/api/agent/chat
+Content-Type: application/json
+
+{
+  "message": "Compare the weather between Paris and Rome today.",
+  "units": "metric"
+}
